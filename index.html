@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F766E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Divine Home">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <title>Divine Old Age Home | Compassionate Senior Living in Bengaluru</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Noto Sans for Kannada, Devanagari, Telugu, Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', '"Noto Sans Telugu"', '"Noto Sans Tamil"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F3',
+                        surface: '#FFFFFF',
+                        softBorder: '#E6E0D4',
+                        emeraldTeal: '#0F766E',
+                        emeraldDark: '#115E59',
+                        emeraldSoft: '#EBF7F5',
+                        goldAccent: '#B48A3E',
+                        goldSoft: '#FBF5E8',
+                        slateDark: '#1E293B',
+                        slateMuted: '#475569',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Keep top language bar always visible above navbar */
+        .top-lang-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        /* Navbar sticks cleanly right below the language bar */
+        .main-navbar {
+            position: sticky;
+            top: 52px;
+            z-index: 900;
+        }
+        @media (max-width: 639px) {
+            .main-navbar {
+                top: 84px;
+            }
+        }
+        /* Custom Select Language dropdown styling */
+        .lang-dropdown-wrapper {
+            position: relative;
+        }
+        .lang-dropdown-trigger {
+            background-color: #FFFFFF;
+            color: #0F766E;
+            border: 1.5px solid #0F766E;
+            transition: all 0.2s ease;
+        }
+        .lang-dropdown-trigger:hover,
+        .lang-dropdown-trigger:focus {
+            background-color: #EBF7F5;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.2);
+        }
+        .lang-dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            min-width: 190px;
+            z-index: 1050;
+        }
+        .lang-option {
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .lang-option:hover {
+            background-color: #EBF7F5;
+            color: #0F766E;
+        }
+        .lang-option.active {
+            background-color: #0F766E;
+            color: #FFFFFF;
+        }
+        /* Smooth fade-in */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-slateDark font-sans antialiased selection:bg-emeraldSoft selection:text-emeraldTeal">
+
+    <!-- 1. PROMINENT ALWAYS-ON-TOP 5-LANGUAGE TOGGLE BAR -->
+    <div class="top-lang-bar bg-surface/95 backdrop-blur-md border-b border-softBorder shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <!-- Quick clickable contact numbers -->
+            <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold text-slateDark">
+                <a href="tel:+919036708571" class="inline-flex items-center gap-1 hover:text-emeraldTeal transition-colors">
+                    <svg class="w-3.5 h-3.5 text-goldAccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span>9036708571</span>
+                </a>
+                <span class="text-softBorder">|</span>
+                <a href="tel:+919886030311" class="inline-flex items-center gap-1 hover:text-emeraldTeal transition-colors">
+                    <svg class="w-3.5 h-3.5 text-goldAccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span>9886030311</span>
+                </a>
+            </div>
+
+            <!-- Select Language Dropdown Menu -->
+            <div class="lang-dropdown-wrapper flex items-center gap-2">
+                <button id="lang-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="lang-dropdown-trigger inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer shadow-sm">
+                    <svg class="w-4 h-4 text-emeraldTeal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 000 18M12 3a14.5 14.5 0 010 18"/>
+                    </svg>
+                    <span id="lang-current-label">Select Language</span>
+                    <svg id="lang-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+
+                <ul id="lang-dropdown-menu" role="listbox" aria-label="Select Language" class="lang-dropdown-menu hidden bg-surface border border-softBorder rounded-2xl shadow-xl py-1.5 overflow-hidden">
+                    <li role="option" aria-selected="true" data-lang="en" class="lang-option active px-4 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between">
+                        <span>English</span>
+                    </li>
+                    <li role="option" aria-selected="false" data-lang="kn" class="lang-option px-4 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between">
+                        <span>ಕನ್ನಡ (Kannada)</span>
+                    </li>
+                    <li role="option" aria-selected="false" data-lang="hi" class="lang-option px-4 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between">
+                        <span>हिन्दी (Hindi)</span>
+                    </li>
+                    <li role="option" aria-selected="false" data-lang="te" class="lang-option px-4 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between">
+                        <span>తెలుగు (Telugu)</span>
+                    </li>
+                    <li role="option" aria-selected="false" data-lang="ta" class="lang-option px-4 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between">
+                        <span>தமிழ் (Tamil)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION HEADER ("Divine Old Age Home" ONLY — NO Trust subtitle at top) -->
+    <header class="main-navbar bg-ivory/95 backdrop-blur-md border-b border-softBorder shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Wordmark -->
+                <a href="#home" class="flex items-center space-x-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-2xl bg-emeraldSoft border border-emeraldTeal/25 flex items-center justify-center shadow-sm group-hover:bg-emeraldTeal transition-colors">
+                        <svg class="w-6 h-6 text-emeraldTeal group-hover:text-white transition-colors" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M24 8C20 14 18 19 24 25C30 19 28 14 24 8Z"/>
+                            <path d="M14 15C13 21 16 25 24 27C20 21 18 18 14 15Z"/>
+                            <path d="M34 15C35 21 32 25 24 27C28 21 30 18 34 15Z"/>
+                            <path d="M8 29C14 31 19 34 24 39C29 34 34 31 40 29"/>
+                        </svg>
+                    </div>
+                    <span data-i18n="brandName" class="font-serif text-lg sm:text-2xl font-bold text-slateDark tracking-tight">Divine Old Age Home</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6" aria-label="Primary Navigation">
+                    <a href="#home" data-i18n="navHome" class="text-sm font-medium text-slateDark hover:text-emeraldTeal transition-colors">Home</a>
+                    <a href="#about" data-i18n="navAbout" class="text-sm font-medium text-slateDark hover:text-emeraldTeal transition-colors">About</a>
+                    <a href="#services" data-i18n="navServices" class="text-sm font-medium text-slateDark hover:text-emeraldTeal transition-colors">Services</a>
+                    <a href="#routine" data-i18n="navRoutine" class="text-sm font-medium text-slateDark hover:text-emeraldTeal transition-colors">Daily Routine</a>
+                    <a href="#gallery" data-i18n="navGallery" class="text-sm font-medium text-slateDark hover:text-emeraldTeal transition-colors">Gallery</a>
+                    <a href="#contact" data-i18n="navContact" class="text-sm font-medium text-slateDark hover:text-emeraldTeal transition-colors">Contact</a>
+                    <a href="tel:+919036708571" data-i18n="navCall" class="px-5 py-2.5 rounded-full bg-emeraldTeal text-white text-sm font-semibold hover:bg-emeraldDark transition-all shadow-sm">Call Now</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl border border-softBorder bg-surface text-slateDark hover:bg-emeraldSoft" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-softBorder px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+            <a href="#home" data-i18n="navHome" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slateDark hover:bg-ivory">Home</a>
+            <a href="#about" data-i18n="navAbout" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slateDark hover:bg-ivory">About</a>
+            <a href="#services" data-i18n="navServices" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slateDark hover:bg-ivory">Services</a>
+            <a href="#routine" data-i18n="navRoutine" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slateDark hover:bg-ivory">Daily Routine</a>
+            <a href="#gallery" data-i18n="navGallery" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slateDark hover:bg-ivory">Gallery</a>
+            <a href="#contact" data-i18n="navContact" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slateDark hover:bg-ivory">Contact</a>
+            <a href="tel:+919036708571" data-i18n="navCall" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold bg-emeraldTeal text-white text-center hover:bg-emeraldDark">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. HERO SECTION -->
+        <section id="home" class="relative bg-gradient-to-b from-surface via-ivory to-ivory py-12 sm:py-16 lg:py-24 border-b border-softBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-6 fade-up">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldSoft border border-goldAccent/30 text-goldAccent text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+                            <span data-i18n="heroBadge">Serene Senior Living in Bengaluru</span>
+                        </div>
+                        <h1 data-i18n="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-[3.3rem] font-bold text-slateDark leading-[1.15]">
+                            A Peaceful Sanctuary of Dignity, Care &amp; Companionship
+                        </h1>
+                        <p data-i18n="heroSub" class="text-base sm:text-lg text-slateMuted leading-relaxed max-w-xl">
+                            At Divine Old Age Home, every elder is cherished like family—supported with 24/7 compassionate nursing care, wholesome home-style vegetarian meals, regular medical checkups, and warm Indian hospitality.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <a href="#contact" data-i18n="heroCta1" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-emeraldTeal text-white text-base font-semibold hover:bg-emeraldDark transition-all shadow-md">
+                                Book a Visit
+                            </a>
+                            <a href="tel:+919036708571" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-surface text-emeraldTeal border-2 border-emeraldTeal/30 text-base font-semibold hover:bg-emeraldSoft hover:border-emeraldTeal transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                <span data-i18n="heroCta2">Call Us</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Authentic Indian Senior Citizen Hero Image -->
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-surface aspect-[4/3] bg-emeraldSoft">
+                            <img 
+                                src="https://images.pexels.com/photos/7551674/pexels-photo-7551674.jpeg?auto=compress&cs=tinysrgb&w=1200" 
+                                alt="Happy Indian senior citizens sharing a warm moment together"
+                                class="w-full h-full object-cover object-center"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23EBF7F5%22/%3E%3Ctext x=%22400%22 y=%22285%22 font-family=%22Georgia,serif%22 font-size=%2234%22 fill=%22%230F766E%22 text-anchor=%22middle%22%3EDivine Old Age Home%3C/text%3E%3Ctext x=%22400%22 y=%22330%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%23B48A3E%22 text-anchor=%22middle%22%3EPeaceful Indian Senior Living%3C/text%3E%3C/svg%3E';"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slateDark/30 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 bg-surface/95 backdrop-blur-sm rounded-2xl p-4 shadow-md border border-softBorder flex items-center justify-between">
+                                <div>
+                                    <p data-i18n="heroCardTitle" class="font-serif font-bold text-slateDark text-base sm:text-lg">Trusted Senior Care Sanctuary</p>
+                                    <p data-i18n="heroCardSub" class="text-xs sm:text-sm text-slateMuted">13th Main, Mico Layout, Hongasandra</p>
+                                </div>
+                                <span class="w-10 h-10 rounded-full bg-goldSoft text-goldAccent flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT US SECTION -->
+        <section id="about" class="py-16 sm:py-24 bg-ivory">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-5 mb-14">
+                    <span data-i18n="aboutLabel" class="inline-block text-goldAccent font-semibold uppercase tracking-widest text-xs sm:text-sm">About Us</span>
+                    <h2 data-i18n="aboutTitle" class="font-serif text-3xl sm:text-4xl font-bold text-slateDark leading-tight">
+                        Honouring Elders with Warmth, Dignity &amp; Devotion
+                    </h2>
+                    <p data-i18n="aboutP1" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+                        Divine Old Age Home offers a tranquil, secure, and loving residence thoughtfully designed for the physical, emotional, and spiritual well-being of senior citizens. We believe every elder deserves respectful companionship, attentive care, and joyful everyday living.
+                    </p>
+                    <p data-i18n="aboutP2" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+                        Nestled in the calm neighbourhood of Mico Layout, Hongasandra, Bangalore, our home brings together professional assisted living with the genuine affection and cultural warmth of an Indian family.
+                    </p>
+                </div>
+
+                <!-- 3 Key Pillars -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-surface rounded-2xl p-7 text-center shadow-sm border border-softBorder hover:border-emeraldTeal/40 transition-all">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-emeraldSoft text-emeraldTeal flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 data-i18n="stat1Title" class="font-serif text-xl font-bold text-emeraldTeal mb-1">24/7 Attentive Care</h3>
+                        <p data-i18n="stat1Desc" class="text-slateMuted text-sm sm:text-base">Round-the-clock supervision and gentle daily assistance.</p>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-7 text-center shadow-sm border border-softBorder hover:border-goldAccent/50 transition-all">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-goldSoft text-goldAccent flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18z"/></svg>
+                        </div>
+                        <h3 data-i18n="stat2Title" class="font-serif text-xl font-bold text-goldAccent mb-1">Home-Style Satvik Meals</h3>
+                        <p data-i18n="stat2Desc" class="text-slateMuted text-sm sm:text-base">Fresh vegetarian meals tailored for senior nutrition.</p>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-7 text-center shadow-sm border border-softBorder hover:border-emeraldTeal/40 transition-all">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-emeraldSoft text-emeraldTeal flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 data-i18n="stat3Title" class="font-serif text-xl font-bold text-emeraldTeal mb-1">Dedicated Caregivers</h3>
+                        <p data-i18n="stat3Desc" class="text-slateMuted text-sm sm:text-base">Trained, patient staff serving with warmth and respect.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SERVICES GRID (6 Cards) -->
+        <section id="services" class="py-16 sm:py-24 bg-surface border-y border-softBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span data-i18n="servicesLabel" class="inline-block text-goldAccent font-semibold uppercase tracking-widest text-xs sm:text-sm">Our Services</span>
+                    <h2 data-i18n="servicesTitle" class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">Comprehensive Senior Care</h2>
+                    <p data-i18n="servicesSub" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+                        Thoughtfully tailored services supporting health, comfort, spirituality, and joyful companionship.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <article class="bg-ivory rounded-2xl p-7 border border-softBorder hover:-translate-y-1 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldTeal flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </div>
+                        <h3 data-i18n="svc1Title" class="font-serif text-xl font-bold text-slateDark mb-2">24/7 Nursing &amp; Personal Care</h3>
+                        <p data-i18n="svc1Desc" class="text-slateMuted text-sm sm:text-base leading-relaxed">Gentle assistance with daily activities, personal hygiene, mobility support, and timely medication management.</p>
+                    </article>
+
+                    <article class="bg-ivory rounded-2xl p-7 border border-softBorder hover:-translate-y-1 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-goldSoft text-goldAccent flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <h3 data-i18n="svc2Title" class="font-serif text-xl font-bold text-slateDark mb-2">Nutritious Home-Style Meals</h3>
+                        <p data-i18n="svc2Desc" class="text-slateMuted text-sm sm:text-base leading-relaxed">Freshly prepared South Indian vegetarian breakfast, lunch, evening snacks, and light digestible dinner.</p>
+                    </article>
+
+                    <article class="bg-ivory rounded-2xl p-7 border border-softBorder hover:-translate-y-1 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldTeal flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h3 data-i18n="svc3Title" class="font-serif text-xl font-bold text-slateDark mb-2">Regular Medical Checkups</h3>
+                        <p data-i18n="svc3Desc" class="text-slateMuted text-sm sm:text-base leading-relaxed">Routine physician visits, BP and blood sugar monitoring, and prompt emergency hospital coordination.</p>
+                    </article>
+
+                    <article class="bg-ivory rounded-2xl p-7 border border-softBorder hover:-translate-y-1 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-goldSoft text-goldAccent flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        </div>
+                        <h3 data-i18n="svc4Title" class="font-serif text-xl font-bold text-slateDark mb-2">Yoga &amp; Spiritual Wellness</h3>
+                        <p data-i18n="svc4Desc" class="text-slateMuted text-sm sm:text-base leading-relaxed">Guided gentle yoga, pranayama, morning prayers, and soulful evening bhajan gatherings.</p>
+                    </article>
+
+                    <article class="bg-ivory rounded-2xl p-7 border border-softBorder hover:-translate-y-1 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldTeal flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9v10.125c0 .621.504 1.125 1.125 1.125h11.25c.621 0 1.125-.504 1.125-1.125V9"/></svg>
+                        </div>
+                        <h3 data-i18n="svc5Title" class="font-serif text-xl font-bold text-slateDark mb-2">Safe &amp; Clean Living Spaces</h3>
+                        <p data-i18n="svc5Desc" class="text-slateMuted text-sm sm:text-base leading-relaxed">Well-ventilated, spotless rooms with non-slip flooring, cozy bedding, and senior-safe grab rails.</p>
+                    </article>
+
+                    <article class="bg-ivory rounded-2xl p-7 border border-softBorder hover:-translate-y-1 hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-goldSoft text-goldAccent flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 data-i18n="svc6Title" class="font-serif text-xl font-bold text-slateDark mb-2">Recreational &amp; Social Activities</h3>
+                        <p data-i18n="svc6Desc" class="text-slateMuted text-sm sm:text-base leading-relaxed">Indoor games, reading corners, evening walks, festival celebrations, and meaningful friendships.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PEACEFUL DAILY ROUTINE TIMELINE -->
+        <section id="routine" class="py-16 sm:py-24 bg-ivory">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span data-i18n="routineLabel" class="inline-block text-goldAccent font-semibold uppercase tracking-widest text-xs sm:text-sm">Daily Rhythm</span>
+                    <h2 data-i18n="routineTitle" class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">Peaceful Daily Routine</h2>
+                    <p data-i18n="routineSub" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+                        A calm, nurturing rhythm balanced for vitality, rest, and joyful community living.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-surface rounded-2xl p-5 border border-softBorder flex items-start gap-4 shadow-sm">
+                        <span class="px-3 py-1.5 rounded-xl bg-goldSoft text-goldAccent font-bold text-xs sm:text-sm shrink-0">6:00 AM</span>
+                        <div>
+                            <h3 data-i18n="r1Title" class="font-serif font-bold text-slateDark text-lg">Morning Tea &amp; Prayer</h3>
+                            <p data-i18n="r1Desc" class="text-sm text-slateMuted mt-0.5">Warm filter coffee or herbal tea followed by serene morning prayers.</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-5 border border-softBorder flex items-start gap-4 shadow-sm">
+                        <span class="px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldTeal font-bold text-xs sm:text-sm shrink-0">7:00 AM</span>
+                        <div>
+                            <h3 data-i18n="r2Title" class="font-serif font-bold text-slateDark text-lg">Yoga &amp; Gentle Walk</h3>
+                            <p data-i18n="r2Desc" class="text-sm text-slateMuted mt-0.5">Light stretching, breathing exercises, and refreshing morning strolls.</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-5 border border-softBorder flex items-start gap-4 shadow-sm">
+                        <span class="px-3 py-1.5 rounded-xl bg-goldSoft text-goldAccent font-bold text-xs sm:text-sm shrink-0">8:30 AM</span>
+                        <div>
+                            <h3 data-i18n="r3Title" class="font-serif font-bold text-slateDark text-lg">Fresh Breakfast</h3>
+                            <p data-i18n="r3Desc" class="text-sm text-slateMuted mt-0.5">Warm, home-style South Indian vegetarian breakfast.</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-5 border border-softBorder flex items-start gap-4 shadow-sm">
+                        <span class="px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldTeal font-bold text-xs sm:text-sm shrink-0">1:00 PM</span>
+                        <div>
+                            <h3 data-i18n="r4Title" class="font-serif font-bold text-slateDark text-lg">Lunch &amp; Afternoon Rest</h3>
+                            <p data-i18n="r4Desc" class="text-sm text-slateMuted mt-0.5">Wholesome satvik lunch followed by peaceful relaxation.</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-5 border border-softBorder flex items-start gap-4 shadow-sm">
+                        <span class="px-3 py-1.5 rounded-xl bg-goldSoft text-goldAccent font-bold text-xs sm:text-sm shrink-0">4:30 PM</span>
+                        <div>
+                            <h3 data-i18n="r5Title" class="font-serif font-bold text-slateDark text-lg">Evening Tea &amp; Bhajans</h3>
+                            <p data-i18n="r5Desc" class="text-sm text-slateMuted mt-0.5">Tea, snacks, soulful bhajans, indoor games, and warm conversation.</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-5 border border-softBorder flex items-start gap-4 shadow-sm">
+                        <span class="px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldTeal font-bold text-xs sm:text-sm shrink-0">7:30 PM</span>
+                        <div>
+                            <h3 data-i18n="r6Title" class="font-serif font-bold text-slateDark text-lg">Dinner &amp; Peaceful Rest</h3>
+                            <p data-i18n="r6Desc" class="text-sm text-slateMuted mt-0.5">Easy-to-digest warm dinner and calm sleep under 24/7 care.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GALLERY OF HAPPY INDIAN SENIORS (6 Photos + Lightbox Modal) -->
+        <section id="gallery" class="py-16 sm:py-24 bg-surface border-y border-softBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span data-i18n="galleryLabel" class="inline-block text-goldAccent font-semibold uppercase tracking-widest text-xs sm:text-sm">Photo Gallery</span>
+                    <h2 data-i18n="galleryTitle" class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">Happy Indian Seniors</h2>
+                    <p data-i18n="gallerySub" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+                        Heartwarming moments of dignity, wellness, and joyful companionship. Click any photo to enlarge.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <figure class="gallery-item cursor-pointer group bg-ivory rounded-2xl overflow-hidden shadow-sm border border-softBorder hover:shadow-xl transition-all">
+                        <div class="aspect-[4/3] overflow-hidden bg-emeraldSoft">
+                            <img src="https://images.pexels.com/photos/7551617/pexels-photo-7551617.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Smiling Indian elderly couple"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect width=%22600%22 height=%22450%22 fill=%22%23EBF7F5%22/%3E%3Ctext x=%22300%22 y=%22230%22 font-family=%22Georgia,serif%22 font-size=%2222%22 fill=%22%230F766E%22 text-anchor=%22middle%22%3ESmiling Indian Couple%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <figcaption class="p-4 text-center">
+                            <p data-i18n="g1Title" class="font-serif font-bold text-slateDark text-lg">Smiling Indian Seniors</p>
+                            <p data-i18n="g1Sub" class="text-xs sm:text-sm text-slateMuted">Warm companionship every day</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item cursor-pointer group bg-ivory rounded-2xl overflow-hidden shadow-sm border border-softBorder hover:shadow-xl transition-all">
+                        <div class="aspect-[4/3] overflow-hidden bg-goldSoft">
+                            <img src="https://images.pexels.com/photos/3822906/pexels-photo-3822906.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Indian senior citizens practicing yoga and meditation"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect width=%22600%22 height=%22450%22 fill=%22%23FBF5E8%22/%3E%3Ctext x=%22300%22 y=%22230%22 font-family=%22Georgia,serif%22 font-size=%2222%22 fill=%22%23B48A3E%22 text-anchor=%22middle%22%3EYoga %26 Meditation%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <figcaption class="p-4 text-center">
+                            <p data-i18n="g2Title" class="font-serif font-bold text-slateDark text-lg">Yoga &amp; Meditation</p>
+                            <p data-i18n="g2Sub" class="text-xs sm:text-sm text-slateMuted">Balance for body, mind &amp; soul</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item cursor-pointer group bg-ivory rounded-2xl overflow-hidden shadow-sm border border-softBorder hover:shadow-xl transition-all">
+                        <div class="aspect-[4/3] overflow-hidden bg-emeraldSoft">
+                            <img src="https://images.pexels.com/photos/7551685/pexels-photo-7551685.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Caring attendant assisting an Indian grandmother"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect width=%22600%22 height=%22450%22 fill=%22%23EBF7F5%22/%3E%3Ctext x=%22300%22 y=%22230%22 font-family=%22Georgia,serif%22 font-size=%2222%22 fill=%22%230F766E%22 text-anchor=%22middle%22%3EAttentive Care%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <figcaption class="p-4 text-center">
+                            <p data-i18n="g3Title" class="font-serif font-bold text-slateDark text-lg">Compassionate Caregivers</p>
+                            <p data-i18n="g3Sub" class="text-xs sm:text-sm text-slateMuted">Respectful personal assistance</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item cursor-pointer group bg-ivory rounded-2xl overflow-hidden shadow-sm border border-softBorder hover:shadow-xl transition-all">
+                        <div class="aspect-[4/3] overflow-hidden bg-goldSoft">
+                            <img src="https://images.pexels.com/photos/7551646/pexels-photo-7551646.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Indian elders enjoying a calm morning walk"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect width=%22600%22 height=%22450%22 fill=%22%23FBF5E8%22/%3E%3Ctext x=%22300%22 y=%22230%22 font-family=%22Georgia,serif%22 font-size=%2222%22 fill=%22%23B48A3E%22 text-anchor=%22middle%22%3EMorning Walk%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <figcaption class="p-4 text-center">
+                            <p data-i18n="g4Title" class="font-serif font-bold text-slateDark text-lg">Peaceful Walks</p>
+                            <p data-i18n="g4Sub" class="text-xs sm:text-sm text-slateMuted">Fresh air and green surroundings</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item cursor-pointer group bg-ivory rounded-2xl overflow-hidden shadow-sm border border-softBorder hover:shadow-xl transition-all">
+                        <div class="aspect-[4/3] overflow-hidden bg-emeraldSoft">
+                            <img src="https://images.pexels.com/photos/7551623/pexels-photo-7551623.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Indian grandfather reading peacefully"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect width=%22600%22 height=%22450%22 fill=%22%23EBF7F5%22/%3E%3Ctext x=%22300%22 y=%22230%22 font-family=%22Georgia,serif%22 font-size=%2222%22 fill=%22%230F766E%22 text-anchor=%22middle%22%3EReading %26 Calm%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <figcaption class="p-4 text-center">
+                            <p data-i18n="g5Title" class="font-serif font-bold text-slateDark text-lg">Reading &amp; Reflection</p>
+                            <p data-i18n="g5Sub" class="text-xs sm:text-sm text-slateMuted">Quiet corners for peaceful minds</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item cursor-pointer group bg-ivory rounded-2xl overflow-hidden shadow-sm border border-softBorder hover:shadow-xl transition-all">
+                        <div class="aspect-[4/3] overflow-hidden bg-goldSoft">
+                            <img src="https://images.pexels.com/photos/7551660/pexels-photo-7551660.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Warm smiling Indian grandmother feeling at home"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect width=%22600%22 height=%22450%22 fill=%22%23FBF5E8%22/%3E%3Ctext x=%22300%22 y=%22230%22 font-family=%22Georgia,serif%22 font-size=%2222%22 fill=%22%23B48A3E%22 text-anchor=%22middle%22%3EFamily Warmth%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <figcaption class="p-4 text-center">
+                            <p data-i18n="g6Title" class="font-serif font-bold text-slateDark text-lg">Family-Style Warmth</p>
+                            <p data-i18n="g6Sub" class="text-xs sm:text-sm text-slateMuted">Cherished with dignity and love</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAMILY TESTIMONIALS -->
+        <section class="py-16 sm:py-24 bg-ivory">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span data-i18n="testiLabel" class="inline-block text-goldAccent font-semibold uppercase tracking-widest text-xs sm:text-sm">Testimonials</span>
+                    <h2 data-i18n="testiTitle" class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">Words from Grateful Families</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <div class="bg-surface rounded-2xl p-7 border border-softBorder shadow-sm">
+                        <p data-i18n="t1Quote" class="text-slateMuted italic leading-relaxed mb-5">“My father truly feels at home here. The satvik food, morning prayers, and respectful caregivers give our entire family immense peace of mind.”</p>
+                        <p data-i18n="t1Name" class="font-serif font-bold text-slateDark">— Ramesh Kulkarni</p>
+                        <p data-i18n="t1Role" class="text-xs text-goldAccent font-semibold">Bengaluru</p>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-7 border border-softBorder shadow-sm">
+                        <p data-i18n="t2Quote" class="text-slateMuted italic leading-relaxed mb-5">“Spotless rooms, regular doctor checkups, and genuine affection make Divine Old Age Home exceptional. Our mother is always smiling when we visit.”</p>
+                        <p data-i18n="t2Name" class="font-serif font-bold text-slateDark">— Lakshmi Narayanan</p>
+                        <p data-i18n="t2Role" class="text-xs text-goldAccent font-semibold">Mysuru</p>
+                    </div>
+                    <div class="bg-surface rounded-2xl p-7 border border-softBorder shadow-sm">
+                        <p data-i18n="t3Quote" class="text-slateMuted italic leading-relaxed mb-5">“The staff treat every elder with utmost patience and devotion. We are deeply grateful for the care, dignity, and warmth shown to our parents.”</p>
+                        <p data-i18n="t3Name" class="font-serif font-bold text-slateDark">— Suresh Reddy</p>
+                        <p data-i18n="t3Role" class="text-xs text-goldAccent font-semibold">Bengaluru</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT & VISIT US SECTION -->
+        <section id="contact" class="py-16 sm:py-24 bg-surface border-t border-softBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span data-i18n="contactLabel" class="inline-block text-goldAccent font-semibold uppercase tracking-widest text-xs sm:text-sm">Contact &amp; Visit Us</span>
+                        <h2 data-i18n="contactTitle" class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">We Welcome Your Visit</h2>
+                        <p data-i18n="contactSub" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+                            Reach out directly by phone or visit Divine Old Age Home in Hongasandra to experience our peaceful environment firsthand.
+                        </p>
+
+                        <div class="bg-ivory rounded-2xl p-6 sm:p-8 shadow-sm border border-softBorder space-y-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-11 h-11 rounded-full bg-emeraldSoft text-emeraldTeal flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 data-i18n="phoneLabel" class="font-semibold text-slateDark text-xs uppercase tracking-wider">Phone Numbers</h3>
+                                    <div class="mt-1 space-y-1">
+                                        <a href="tel:+919036708571" class="block text-xl font-bold text-emeraldTeal hover:text-goldAccent transition-colors">9036708571</a>
+                                        <a href="tel:+919886030311" class="block text-xl font-bold text-emeraldTeal hover:text-goldAccent transition-colors">9886030311</a>
+                                    </div>
+                                    <a href="https://wa.me/919035215236" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emeraldTeal text-white text-xs font-semibold hover:bg-emeraldDark transition-colors">
+                                        <span data-i18n="whatsappBtn">WhatsApp / Call: 9035215236</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4 pt-4 border-t border-softBorder">
+                                <div class="w-11 h-11 rounded-full bg-goldSoft text-goldAccent flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 data-i18n="addrLabel" class="font-semibold text-slateDark text-xs uppercase tracking-wider">Address</h3>
+                                    <p data-i18n="addrVal" class="text-slateDark font-medium text-sm sm:text-base mt-1">13th Main, Mico Layout, Hongasandra, Bangalore - 560068</p>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=13th+Main+Mico+Layout+Hongasandra+Bangalore+560068" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-goldAccent/50 text-goldAccent text-xs font-semibold hover:bg-goldSoft transition-colors">
+                                        <span data-i18n="mapsBtn">View on Google Maps</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4 pt-4 border-t border-softBorder">
+                                <div class="w-11 h-11 rounded-full bg-emeraldSoft text-emeraldTeal flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 data-i18n="hoursLabel" class="font-semibold text-slateDark text-xs uppercase tracking-wider">Visiting Hours</h3>
+                                    <p data-i18n="hoursVal" class="text-slateMuted text-sm sm:text-base mt-1">Daily: 9:00 AM – 6:30 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inquiry Form -->
+                    <div class="lg:col-span-7 bg-ivory rounded-3xl p-6 sm:p-10 shadow-md border border-softBorder">
+                        <h3 data-i18n="formTitle" class="font-serif text-2xl font-bold text-slateDark mb-2">Book a Visit / Inquiry</h3>
+                        <p data-i18n="formSub" class="text-slateMuted text-sm sm:text-base mb-6">Share your details below and our coordinator will call you back shortly.</p>
+
+                        <form id="visit-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" data-i18n="fName" class="block text-sm font-semibold text-slateDark mb-2">Full Name</label>
+                                    <input type="text" id="fullName" data-i18n-placeholder="fNamePh" placeholder="Enter your full name" required class="w-full px-4 py-3 rounded-xl border border-softBorder bg-surface text-slateDark focus:outline-none focus:ring-2 focus:ring-emeraldTeal/50">
+                                </div>
+                                <div>
+                                    <label for="phone" data-i18n="fPhone" class="block text-sm font-semibold text-slateDark mb-2">Phone Number</label>
+                                    <input type="tel" id="phone" data-i18n-placeholder="fPhonePh" placeholder="Enter your phone number" required class="w-full px-4 py-3 rounded-xl border border-softBorder bg-surface text-slateDark focus:outline-none focus:ring-2 focus:ring-emeraldTeal/50">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" data-i18n="fMsg" class="block text-sm font-semibold text-slateDark mb-2">How Can We Help?</label>
+                                <textarea id="message" rows="4" data-i18n-placeholder="fMsgPh" placeholder="Write your inquiry or preferred visit time..." required class="w-full px-4 py-3 rounded-xl border border-softBorder bg-surface text-slateDark focus:outline-none focus:ring-2 focus:ring-emeraldTeal/50"></textarea>
+                            </div>
+
+                            <button type="submit" data-i18n="fBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-emeraldTeal text-white font-semibold text-base hover:bg-emeraldDark transition-colors shadow-md">
+                                Submit Inquiry
+                            </button>
+
+                            <div id="form-success" data-i18n="fSuccess" class="hidden mt-4 p-4 rounded-xl bg-emeraldSoft border border-emeraldTeal/30 text-emeraldTeal text-sm sm:text-base font-medium" role="status">
+                                Thank you! Our team at Divine Old Age Home will contact you shortly on the number provided.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[1100] bg-slateDark/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="relative max-w-4xl w-full bg-surface rounded-2xl overflow-hidden shadow-2xl">
+            <button id="lightbox-close" type="button" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-surface/95 text-slateDark flex items-center justify-center shadow hover:bg-ivory" aria-label="Close">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-ivory">
+            <p id="lightbox-caption" class="p-4 text-center font-serif font-bold text-slateDark text-lg"></p>
+        </div>
+    </div>
+
+    <!-- 10. FOOTER (ONLY location where Sri Basaveshwara Trust appears) -->
+    <footer class="bg-emeraldSoft border-t border-softBorder py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 border-b border-emeraldTeal/15 pb-8">
+                <div class="text-center md:text-left">
+                    <h3 data-i18n="brandName" class="font-serif text-2xl font-bold text-slateDark">Divine Old Age Home</h3>
+                    <p data-i18n="addrVal" class="text-slateMuted text-sm mt-1">13th Main, Mico Layout, Hongasandra, Bangalore - 560068</p>
+                    <p class="text-sm text-emeraldTeal font-semibold mt-2">
+                        <a href="tel:+919036708571" class="hover:text-goldAccent">9036708571</a> &nbsp;|&nbsp;
+                        <a href="tel:+919886030311" class="hover:text-goldAccent">9886030311</a>
+                    </p>
+                </div>
+
+                <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-slateMuted" aria-label="Footer Navigation">
+                    <a href="#home" data-i18n="navHome" class="hover:text-emeraldTeal transition-colors">Home</a>
+                    <a href="#about" data-i18n="navAbout" class="hover:text-emeraldTeal transition-colors">About</a>
+                    <a href="#services" data-i18n="navServices" class="hover:text-emeraldTeal transition-colors">Services</a>
+                    <a href="#routine" data-i18n="navRoutine" class="hover:text-emeraldTeal transition-colors">Daily Routine</a>
+                    <a href="#gallery" data-i18n="navGallery" class="hover:text-emeraldTeal transition-colors">Gallery</a>
+                    <a href="#contact" data-i18n="navContact" class="hover:text-emeraldTeal transition-colors">Contact</a>
+                </nav>
+            </div>
+            <div class="pt-6 text-center text-sm font-semibold text-slateDark">
+                <p>&copy; <span id="current-year"></span> <span data-i18n="footerTrust">Divine Old Age Home - Managed by Sri Basaveshwara Trust</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Complete 5-Language Instant Translation & Interactive Scripts -->
+    <script>
+        const translations = {
+            en: {
+                brandName: "Divine Old Age Home",
+                navHome: "Home", navAbout: "About", navServices: "Services", navRoutine: "Daily Routine", navGallery: "Gallery", navContact: "Contact", navCall: "Call Now",
+                heroBadge: "Serene Senior Living in Bengaluru",
+                heroTitle: "A Peaceful Sanctuary of Dignity, Care & Companionship",
+                heroSub: "At Divine Old Age Home, every elder is cherished like family—supported with 24/7 compassionate nursing care, wholesome home-style vegetarian meals, regular medical checkups, and warm Indian hospitality.",
+                heroCta1: "Book a Visit", heroCta2: "Call Us",
+                heroCardTitle: "Trusted Senior Care Sanctuary", heroCardSub: "13th Main, Mico Layout, Hongasandra",
+                aboutLabel: "About Us", aboutTitle: "Honouring Elders with Warmth, Dignity & Devotion",
+                aboutP1: "Divine Old Age Home offers a tranquil, secure, and loving residence thoughtfully designed for the physical, emotional, and spiritual well-being of senior citizens. We believe every elder deserves respectful companionship, attentive care, and joyful everyday living.",
+                aboutP2: "Nestled in the calm neighbourhood of Mico Layout, Hongasandra, Bangalore, our home brings together professional assisted living with the genuine affection and cultural warmth of an Indian family.",
+                stat1Title: "24/7 Attentive Care", stat1Desc: "Round-the-clock supervision and gentle daily assistance.",
+                stat2Title: "Home-Style Satvik Meals", stat2Desc: "Fresh vegetarian meals tailored for senior nutrition.",
+                stat3Title: "Dedicated Caregivers", stat3Desc: "Trained, patient staff serving with warmth and respect.",
+                servicesLabel: "Our Services", servicesTitle: "Comprehensive Senior Care", servicesSub: "Thoughtfully tailored services supporting health, comfort, spirituality, and joyful companionship.",
+                svc1Title: "24/7 Nursing & Personal Care", svc1Desc: "Gentle assistance with daily activities, personal hygiene, mobility support, and timely medication management.",
+                svc2Title: "Nutritious Home-Style Meals", svc2Desc: "Freshly prepared South Indian vegetarian breakfast, lunch, evening snacks, and light digestible dinner.",
+                svc3Title: "Regular Medical Checkups", svc3Desc: "Routine physician visits, BP and blood sugar monitoring, and prompt emergency hospital coordination.",
+                svc4Title: "Yoga & Spiritual Wellness", svc4Desc: "Guided gentle yoga, pranayama, morning prayers, and soulful evening bhajan gatherings.",
+                svc5Title: "Safe & Clean Living Spaces", svc5Desc: "Well-ventilated, spotless rooms with non-slip flooring, cozy bedding, and senior-safe grab rails.",
+                svc6Title: "Recreational & Social Activities", svc6Desc: "Indoor games, reading corners, evening walks, festival celebrations, and meaningful friendships.",
+                routineLabel: "Daily Rhythm", routineTitle: "Peaceful Daily Routine", routineSub: "A calm, nurturing rhythm balanced for vitality, rest, and joyful community living.",
+                r1Title: "Morning Tea & Prayer", r1Desc: "Warm filter coffee or herbal tea followed by serene morning prayers.",
+                r2Title: "Yoga & Gentle Walk", r2Desc: "Light stretching, breathing exercises, and refreshing morning strolls.",
+                r3Title: "Fresh Breakfast", r3Desc: "Warm, home-style South Indian vegetarian breakfast.",
+                r4Title: "Lunch & Afternoon Rest", r4Desc: "Wholesome satvik lunch followed by peaceful relaxation.",
+                r5Title: "Evening Tea & Bhajans", r5Desc: "Tea, snacks, soulful bhajans, indoor games, and warm conversation.",
+                r6Title: "Dinner & Peaceful Rest", r6Desc: "Easy-to-digest warm dinner and calm sleep under 24/7 care.",
+                galleryLabel: "Photo Gallery", galleryTitle: "Happy Indian Seniors", gallerySub: "Heartwarming moments of dignity, wellness, and joyful companionship. Click any photo to enlarge.",
+                g1Title: "Smiling Indian Seniors", g1Sub: "Warm companionship every day",
+                g2Title: "Yoga & Meditation", g2Sub: "Balance for body, mind & soul",
+                g3Title: "Compassionate Caregivers", g3Sub: "Respectful personal assistance",
+                g4Title: "Peaceful Walks", g4Sub: "Fresh air and green surroundings",
+                g5Title: "Reading & Reflection", g5Sub: "Quiet corners for peaceful minds",
+                g6Title: "Family-Style Warmth", g6Sub: "Cherished with dignity and love",
+                testiLabel: "Testimonials", testiTitle: "Words from Grateful Families",
+                t1Quote: "“My father truly feels at home here. The satvik food, morning prayers, and respectful caregivers give our entire family immense peace of mind.”",
+                t1Name: "— Ramesh Kulkarni", t1Role: "Bengaluru",
+                t2Quote: "“Spotless rooms, regular doctor checkups, and genuine affection make Divine Old Age Home exceptional. Our mother is always smiling when we visit.”",
+                t2Name: "— Lakshmi Narayanan", t2Role: "Mysuru",
+                t3Quote: "“The staff treat every elder with utmost patience and devotion. We are deeply grateful for the care, dignity, and warmth shown to our parents.”",
+                t3Name: "— Suresh Reddy", t3Role: "Bengaluru",
+                contactLabel: "Contact & Visit Us", contactTitle: "We Welcome Your Visit", contactSub: "Reach out directly by phone or visit Divine Old Age Home in Hongasandra to experience our peaceful environment firsthand.",
+                phoneLabel: "Phone Numbers", whatsappBtn: "WhatsApp / Call: 9035215236",
+                addrLabel: "Address", addrVal: "13th Main, Mico Layout, Hongasandra, Bangalore - 560068", mapsBtn: "View on Google Maps",
+                hoursLabel: "Visiting Hours", hoursVal: "Daily: 9:00 AM – 6:30 PM",
+                formTitle: "Book a Visit / Inquiry", formSub: "Share your details below and our coordinator will call you back shortly.",
+                fName: "Full Name", fNamePh: "Enter your full name", fPhone: "Phone Number", fPhonePh: "Enter your phone number",
+                fMsg: "How Can We Help?", fMsgPh: "Write your inquiry or preferred visit time...", fBtn: "Submit Inquiry",
+                fSuccess: "Thank you! Our team at Divine Old Age Home will contact you shortly on the number provided.",
+                footerTrust: "Divine Old Age Home - Managed by Sri Basaveshwara Trust"
+            },
+            kn: {
+                brandName: "ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್",
+                navHome: "ಮುಖಪುಟ", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", navServices: "ಸೇವೆಗಳು", navRoutine: "ದಿನಚರಿ", navGallery: "ಗ್ಯಾಲರಿ", navContact: "ಸಂಪರ್ಕಿಸಿ", navCall: "ಕರೆ ಮಾಡಿ",
+                heroBadge: "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಶಾಂತಿಯುತ ಹಿರಿಯರ ನಿವಾಸ",
+                heroTitle: "ಗೌರವ, ಕರುಣೆ ಮತ್ತು ಒಡನಾಟದ ಶಾಂತಿಯುತ ಆಶ್ರಯ",
+                heroSub: "ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್‌ನಲ್ಲಿ ಪ್ರತಿಯೊಬ್ಬ ಹಿರಿಯರನ್ನು ಕುಟುಂಬದವರಂತೆ 24/7 ಆರೈಕೆ, ಪೌಷ್ಟಿಕ ಸಸ್ಯಾಹಾರಿ ಆಹಾರ ಮತ್ತು ವೈದ್ಯಕೀಯ ಬೆಂಬಲದೊಂದಿಗೆ ನೋಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.",
+                heroCta1: "ಭೇಟಿ ನಿಗದಿಪಡಿಸಿ", heroCta2: "ಕರೆ ಮಾಡಿ",
+                heroCardTitle: "ವಿಶ್ವಾಸಾರ್ಹ ಹಿರಿಯರ ಆರೈಕೆ ಕೇಂದ್ರ", heroCardSub: "13ನೇ ಮೇನ್, ಮೈಕೋ ಲೇಔಟ್, ಹೊಂಗಸಂದ್ರ",
+                aboutLabel: "ನಮ್ಮ ಬಗ್ಗೆ", aboutTitle: "ಹಿರಿಯರನ್ನು ಪ್ರೀತಿ, ಗೌರವ ಮತ್ತು ವಾತ್ಸಲ್ಯದಿಂದ ಆರಾಧಿಸುವ ಮನೆ",
+                aboutP1: "ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್ ಹಿರಿಯ ನಾಗರಿಕರ ದೈಹಿಕ, ಮಾನಸಿಕ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಯೋಗಕ್ಷೇಮಕ್ಕಾಗಿ ಶಾಂತ, ಸುರಕ್ಷಿತ ಮತ್ತು ಗೌರವಯುತ ವಾತಾವರಣವನ್ನು ಒದಗಿಸುತ್ತದೆ.",
+                aboutP2: "ಬೆಂಗಳೂರಿನ ಹೊಂಗಸಂದ್ರದ ಮೈಕೋ ಲೇಔಟ್‌ನಲ್ಲಿರುವ ನಮ್ಮ ನಿವಾಸವು ವೃತ್ತಿಪರ ಆರೈಕೆಯನ್ನು ಭಾರತೀಯ ಕುಟುಂಬದ ಪ್ರೀತಿ ಮತ್ತು ಸಂಪ್ರದಾಯಗಳೊಂದಿಗೆ ಬೆಸೆಯುತ್ತದೆ.",
+                stat1Title: "24/7 ನಿರಂತರ ಆರೈಕೆ", stat1Desc: "ದಿನದ 24 ಗಂಟೆಯೂ ಕಾಳಜಿಯುಳ್ಳ ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ಸಹಾಯ.",
+                stat2Title: "ಸಾತ್ವಿಕ ಮನೆ ಶೈಲಿಯ ಊಟ", stat2Desc: "ಹಿರಿಯರ ಆರೋಗ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ತಯಾರಿಸಿದ ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಆಹಾರ.",
+                stat3Title: "ಅನುಭವಿ ಆರೈಕೆದಾರರು", stat3Desc: "ಸೇವಾ ಮನೋಭಾವ, ತಾಳ್ಮೆ ಮತ್ತು ತರಬೇತಿ ಪಡೆದ ಸಿಬ್ಬಂದಿ.",
+                servicesLabel: "ನಮ್ಮ ಸೇವೆಗಳು", servicesTitle: "ಸಮಗ್ರ ಹಿರಿಯರ ಆರೈಕೆ", servicesSub: "ಆರೋಗ್ಯ, ಸಂತೋಷ ಮತ್ತು ಗೌರವವನ್ನು ಕಾಪಾಡುವ ಸುಸಜ್ಜಿತ ಸೇವೆಗಳು.",
+                svc1Title: "24/7 ನರ್ಸಿಂಗ್ ಮತ್ತು ವೈಯಕ್ತಿಕ ಆರೈಕೆ", svc1Desc: "ದೈನಂದಿನ ಚಟುವಟಿಕೆಗಳು, ವೈಯಕ್ತಿಕ ಸ್ವಚ್ಛತೆ ಮತ್ತು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಔಷಧ ನೀಡುವಲ್ಲಿ ನಿರಂತರ ನೆರವು.",
+                svc2Title: "ಪೌಷ್ಟಿಕ ಮನೆ ಶೈಲಿಯ ಊಟ", svc2Desc: "ತಾಜಾ, ಮನೆ ಶೈಲಿಯ ದಕ್ಷಿಣ ಭಾರತೀಯ ಸಸ್ಯಾಹಾರಿ ಉಪಾಹಾರ, ಮಧ್ಯಾಹ್ನದ ಊಟ, ಸಂಜೆ ತಿಂಡಿ ಮತ್ತು ರಾತ್ರಿ ಊಟ.",
+                svc3Title: "ನಿಯಮಿತ ವೈದ್ಯಕೀಯ ತಪಾಸಣೆ", svc3Desc: "ನಿಯಮಿತ ವೈದ್ಯರ ಭೇಟಿ, ಬಿಪಿ/ಶುಗರ್ ತಪಾಸಣೆ ಮತ್ತು ತುರ್ತು ಆಸ್ಪತ್ರೆ ನೆರವು.",
+                svc4Title: "ಯೋಗ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಕ್ಷೇಮ", svc4Desc: "ಬೆಳಿಗ್ಗಿನ ಯೋಗ, ಪ್ರಾಣಾಯಾಮ, ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಸಂಜೆ ಭಜನೆ ಕಾರ್ಯಕ್ರಮಗಳು.",
+                svc5Title: "ಸುರಕ್ಷಿತ ಮತ್ತು ಸ್ವಚ್ಛ ವಸತಿ", svc5Desc: "ಗಾಳಿಯಾಡುವ ಕೊಠಡಿಗಳು, ಹಿತವಾದ ಹಾಸಿಗೆ ಮತ್ತು ಸ್ನಾನಗೃಹದಲ್ಲಿ ಸುರಕ್ಷತಾ ಹ್ಯಾಂಡ್‌ರೇಲ್‌ಗಳು.",
+                svc6Title: "ಮನರಂಜನಾ ಚಟುವಟಿಕೆಗಳು", svc6Desc: "ಒಳಾಂಗಣ ಆಟಗಳು, ಓದುವ ಮೂಲೆ, ಸಂಜೆ ನಡಿಗೆ ಮತ್ತು ಹಬ್ಬಗಳ ಸಂಭ್ರಮದ ಆಚರಣೆ.",
+                routineLabel: "ದೈನಂದಿನ ಲಯ", routineTitle: "ಶಾಂತಿಯುತ ದೈನಂದಿನ ವೇಳಾಪಟ್ಟಿ", routineSub: "ಆರೋಗ್ಯ, ವಿಶ್ರಾಂತಿ ಮತ್ತು ಸಂತೋಷದಾಯಕ ಸಹಬಾಳ್ವೆಗಾಗಿ ಸಮತೋಲಿತ ದಿನಚರಿ.",
+                r1Title: "ಬೆಳಿಗ್ಗಿನ ಚಹಾ ಮತ್ತು ಪ್ರಾರ್ಥನೆ", r1Desc: "ಬಿಸಿ ಕಾಫಿ ಅಥವಾ ಚಹಾ ನಂತರ ಶಾಂತಿಯುತ ಪ್ರಾರ್ಥನೆ.",
+                r2Title: "ಯೋಗ ಮತ್ತು ನಡಿಗೆ", r2Desc: "ಸರಳ ವ್ಯಾಯಾಮ, ಪ್ರಾಣಾಯಾಮ ಮತ್ತು ಬೆಳಿಗ್ಗಿನ ನಡಿಗೆ.",
+                r3Title: "ಉಪಾಹಾರ", r3Desc: "ಬಿಸಿ, ತಾಜಾ ದಕ್ಷಿಣ ಭಾರತೀಯ ಸಸ್ಯಾಹಾರಿ ಉಪಾಹಾರ.",
+                r4Title: "ಮಧ್ಯಾಹ್ನದ ಊಟ ಮತ್ತು ವಿಶ್ರಾಂತಿ", r4Desc: "ಸಾತ್ವಿಕ ಮಧ್ಯಾಹ್ನದ ಊಟದ ನಂತರ ನೆಮ್ಮದಿಯ ವಿಶ್ರಾಂತಿ.",
+                r5Title: "ಸಂಜೆ ಚಹಾ ಮತ್ತು ಭಜನೆ", r5Desc: "ಚಹಾ, ತಿಂಡಿ, ಭಜನೆ ಮತ್ತು ಆತ್ಮೀಯ ಒಡನಾಟ.",
+                r6Title: "ರಾತ್ರಿ ಊಟ ಮತ್ತು ವಿಶ್ರಾಂತಿ", r6Desc: "ಹಗುರವಾದ ರಾತ್ರಿ ಊಟ ಮತ್ತು 24/7 ಆರೈಕೆಯಲ್ಲಿ ಸುಖ ನಿದ್ರೆ.",
+                galleryLabel: "ಫೋಟೋ ಗ್ಯಾಲರಿ", galleryTitle: "ಸಂತೋಷದ ಭಾರತೀಯ ಹಿರಿಯರು", gallerySub: "ನಮ್ಮ ಹಿರಿಯ ನಾಗರಿಕರು ನೆಮ್ಮದಿ ಮತ್ತು ಪ್ರೀತಿಯಿಂದ ಬದುಕುತ್ತಿರುವ ದೃಶ್ಯಗಳು.",
+                g1Title: "ನಗುಮುಖದ ಹಿರಿಯರು", g1Sub: "ಪ್ರತಿದಿನ ಸಂತೋಷದ ಒಡನಾಟ",
+                g2Title: "ಯೋಗ ಮತ್ತು ಧ್ಯಾನ", g2Sub: "ದೇಹ, ಮನಸ್ಸು ಮತ್ತು ಆತ್ಮಕ್ಕೆ ಶಾಂತಿ",
+                g3Title: "ಪ್ರೀತಿಯ ಸಿಬ್ಬಂದಿ", g3Sub: "ಗೌರವಯುತ ವೈಯಕ್ತಿಕ ನೆರವು",
+                g4Title: "ಶಾಂತ ನಡಿಗೆ", g4Sub: "ತಾಜಾ ಗಾಳಿ ಮತ್ತು ಹಸಿರು ಪರಿಸರ",
+                g5Title: "ಓದು ಮತ್ತು ಚಿಂತನೆ", g5Sub: "ಚಿಂತನೆಗಾಗಿ ಶಾಂತಿಯುತ ಸ್ಥಳ",
+                g6Title: "ಕುಟುಂಬದ ಆತ್ಮೀಯತೆ", g6Sub: "ಪ್ರೀತಿ ಮತ್ತು ಗೌರವದಿಂದ ಆರೈಕೆ",
+                testiLabel: "ಅಭಿಪ್ರಾಯಗಳು", testiTitle: "ಕೃತಜ್ಞ ಕುಟುಂಬಗಳ ಮಾತುಗಳು",
+                t1Quote: "“ನನ್ನ ತಂದೆಗೆ ಇಲ್ಲಿ ನಿಜವಾದ ಮನೆಯ ಅನುಭವವಿದೆ. ಸಾತ್ವಿಕ ಊಟ ಮತ್ತು ಪ್ರೀತಿಯ ಆರೈಕೆ ನಮಗೆ ನೆಮ್ಮದಿ ನೀಡಿದೆ.”",
+                t1Name: "— ರಮೇಶ್ ಕುಲಕರ್ಣಿ", t1Role: "ಬೆಂಗಳೂರು",
+                t2Quote: "“ಸ್ವಚ್ಛವಾದ ಕೊಠಡಿಗಳು, ನಿಯಮಿತ ವೈದ್ಯರ ತಪಾಸಣೆ ಮತ್ತು ಆತ್ಮೀಯತೆ ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್‌ನ ವಿಶೇಷತೆ.”",
+                t2Name: "— ಲಕ್ಷ್ಮಿ ನಾರಾಯಣನ್", t2Role: "ಮೈಸೂರು",
+                t3Quote: "“ಸಿಬ್ಬಂದಿ ಪ್ರತಿಯೊಬ್ಬ ಹಿರಿಯರನ್ನೂ ಅತ್ಯಂತ ತಾಳ್ಮೆ ಮತ್ತು ಭಕ್ತಿಯಿಂದ ನೋಡಿಕೊಳ್ಳುತ್ತಾರೆ.”",
+                t3Name: "— ಸುರೇಶ್ ರೆಡ್ಡಿ", t3Role: "ಬೆಂಗಳೂರು",
+                contactLabel: "ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಭೇಟಿ ನೀಡಿ", contactTitle: "ನಿಮ್ಮ ಭೇಟಿಗೆ ಸ್ವಾಗತ", contactSub: "ನಮ್ಮನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಹೊಂಗಸಂದ್ರದ ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್‌ಗೆ ಭೇಟಿ ನೀಡಿ.",
+                phoneLabel: "ದೂರವಾಣಿ ಸಂಖ್ಯೆಗಳು", whatsappBtn: "ವಾಟ್ಸಾಪ್ / ಕರೆ: 9035215236",
+                addrLabel: "ವಿಳಾಸ", addrVal: "13ನೇ ಮೇನ್, ಮೈಕೋ ಲೇಔಟ್, ಹೊಂಗಸಂದ್ರ, ಬೆಂಗಳೂರು - 560068", mapsBtn: "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
+                hoursLabel: "ಭೇಟಿ ಸಮಯ", hoursVal: "ಪ್ರತಿದಿನ: ಬೆಳಿಗ್ಗೆ 9:00 – ಸಂಜೆ 6:30",
+                formTitle: "ಭೇಟಿ / ವಿಚಾರಣೆಗಾಗಿ", formSub: "ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನೀಡಿ, ನಮ್ಮ ಸಂಯೋಜಕರು ಶೀಘ್ರದಲ್ಲೇ ಕರೆ ಮಾಡುತ್ತಾರೆ.",
+                fName: "ಪೂರ್ಣ ಹೆಸರು", fNamePh: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ", fPhone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ", fPhonePh: "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ",
+                fMsg: "ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?", fMsgPh: "ನಿಮ್ಮ ವಿಚಾರಣೆ ಅಥವಾ ಭೇಟಿ ಸಮಯವನ್ನು ಬರೆಯಿರಿ...", fBtn: "ವಿಚಾರಣೆ ಕಳುಹಿಸಿ",
+                fSuccess: "ಧನ್ಯವಾದಗಳು! ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್ ತಂಡ ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ.",
+                footerTrust: "ಡಿವೈನ್ ಓಲ್ಡ್ ಏಜ್ ಹೋಮ್ - ಶ್ರೀ ಬಸವೇಶ್ವರ ಟ್ರಸ್ಟ್‌ನಿಂದ ನಿರ್ವಹಿಸಲ್ಪಡುತ್ತಿದೆ"
+            },
+            hi: {
+                brandName: "डिवाइन ओल्ड एज होम",
+                navHome: "होम", navAbout: "हमारे बारे में", navServices: "सेवाएँ", navRoutine: "दिनचर्या", navGallery: "गैलरी", navContact: "संपर्क करें", navCall: "कॉल करें",
+                heroBadge: "बेंगलुरु में शांत वरिष्ठ निवास",
+                heroTitle: "सम्मान, करुणा और अपनेपन का शांत आश्रय",
+                heroSub: "डिवाइन ओल्ड एज होम में हर बुजुर्ग को परिवार की तरह 24/7 देखभाल, पौष्टिक शाकाहारी भोजन और नियमित चिकित्सा सुविधा दी जाती है।",
+                heroCta1: "भेंट तय करें", heroCta2: "कॉल करें",
+                heroCardTitle: "विश्वसनीय वरिष्ठ देखभाल गृह", heroCardSub: "13वीं मेन, माइको लेआउट, होंगसांद्रा",
+                aboutLabel: "हमारे बारे में", aboutTitle: "जहाँ बुजुर्गों का सम्मान प्रेम और आदर से होता है",
+                aboutP1: "डिवाइन ओल्ड एज होम वरिष्ठ नागरिकों के शारीरिक, मानसिक और आध्यात्मिक कल्याण के लिए शांत, सुरक्षित और सम्मानजनक वातावरण प्रदान करता है।",
+                aboutP2: "बेंगलुरु के होंगसांद्रा में माइको लेआउट स्थित हमारा घर आधुनिक देखभाल और भारतीय पारिवारिक परंपराओं का सुंदर संगम है।",
+                stat1Title: "24/7 समर्पित देखभाल", stat1Desc: "हर समय निगरानी और स्नेहपूर्ण दैनिक सहायता।",
+                stat2Title: "सात्विक घर जैसा भोजन", stat2Desc: "वरिष्ठों के स्वास्थ्य के अनुकूल ताज़ा शाकाहारी आहार।",
+                stat3Title: "अनुभवी देखभालकर्ता", stat3Desc: "विनम्र, धैर्यवान और प्रशिक्षित सेवा दल।",
+                servicesLabel: "हमारी सेवाएँ", servicesTitle: "संपूर्ण वरिष्ठ देखभाल", servicesSub: "स्वास्थ्य, खुशी और सम्मान को सुरक्षित रखने वाली सेवाएँ।",
+                svc1Title: "24/7 नर्सिंग और व्यक्तिगत देखभाल", svc1Desc: "दैनिक कार्यों, स्वच्छता, चलने-फिरने और समय पर दवा देने में निरंतर सहायता।",
+                svc2Title: "पौष्टिक घर जैसा भोजन", svc2Desc: "घर जैसा ताज़ा नाश्ता, दोपहर का भोजन, शाम का स्नैक्स और हल्का रात्रि भोजन।",
+                svc3Title: "नियमित चिकित्सा जांच", svc3Desc: "नियमित डॉक्टर विज़िट, बीपी/शुगर जांच और आपातकालीन अस्पताल समन्वय।",
+                svc4Title: "योग और आध्यात्मिक कल्याण", svc4Desc: "सुबह का योग, प्राणायाम, प्रार्थना और शाम के भजन।",
+                svc5Title: "स्वच्छ और सुरक्षित आवास", svc5Desc: "हवादार कमरे, आरामदायक बिस्तर और बाथरूम में सुरक्षा रेलिंग।",
+                svc6Title: "मनोरंजन और सामाजिक गतिविधियाँ", svc6Desc: "इनडोर खेल, पठन कोना, शाम की सैर और त्योहारों का उत्सव।",
+                routineLabel: "दैनिक क्रम", routineTitle: "शांत दैनिक दिनचर्या", routineSub: "ऊर्जा, विश्राम और खुशनुमा जीवन के लिए संतुलित समय-सारणी।",
+                r1Title: "सुबह की चाय और प्रार्थना", r1Desc: "गर्म कॉफी या चाय के बाद शांत सुबह की प्रार्थना।",
+                r2Title: "योग और हल्की सैर", r2Desc: "हल्के व्यायाम, प्राणायाम और सुबह की ताज़ी सैर।",
+                r3Title: "ताज़ा नाश्ता", r3Desc: "गर्म और ताज़ा शाकाहारी नाश्ता।",
+                r4Title: "दोपहर का भोजन और विश्राम", r4Desc: "संतुलित सात्विक भोजन और दोपहर का आराम।",
+                r5Title: "शाम की चाय और भजन", r5Desc: "चाय, नाश्ता, भजन और आत्मीय बातचीत।",
+                r6Title: "रात्रि भोजन और आराम", r6Desc: "हल्का भोजन और 24/7 देखरेख में सुकून भरी नींद।",
+                galleryLabel: "फ़ोटो गैलरी", galleryTitle: "खुशहाल भारतीय वरिष्ठ", gallerySub: "हमारे सम्मानित वरिष्ठ नागरिकों की मुस्कान और शांति की झलकियाँ।",
+                g1Title: "मुस्कुराते वरिष्ठ", g1Sub: "हर दिन आनंदमय साथ",
+                g2Title: "योग और ध्यान", g2Sub: "तन, मन और आत्मा की शांति",
+                g3Title: "समर्पित देखभालकर्ता", g3Sub: "सम्मानजनक व्यक्तिगत सेवा",
+                g4Title: "शांत सैर", g4Sub: "ताज़ी हवा और हरियाली",
+                g5Title: "पठन और चिंतन", g5Sub: "चिंतन के लिए शांत स्थान",
+                g6Title: "परिवार जैसा अपनापन", g6Sub: "प्रेम और सम्मान के साथ देखभाल",
+                testiLabel: "प्रशंसापत्र", testiTitle: "आभारी परिवारों के विचार",
+                t1Quote: "“मेरे पिताजी को यहाँ बिल्कुल घर जैसा महसूस होता है। सात्विक भोजन और आदरपूर्ण देखभाल से हमें बहुत शांति मिलती है।”",
+                t1Name: "— रमेश कुलकर्णी", t1Role: "बेंगलुरु",
+                t2Quote: "“स्वच्छ कमरे, नियमित डॉक्टर जांच और सच्चा स्नेह डिवाइन ओल्ड एज होम को अनोखा बनाते हैं।”",
+                t2Name: "— लक्ष्मी नारायणन", t2Role: "मैसूर",
+                t3Quote: "“यहाँ के कर्मचारी हर बुजुर्ग की अत्यंत धैर्य और सेवा भाव से देखभाल करते हैं।”",
+                t3Name: "— सुरेश रेड्डी", t3Role: "बेंगलुरु",
+                contactLabel: "संपर्क और भेंट", contactTitle: "आपका स्वागत है", contactSub: "हमसे सीधे संपर्क करें या होंगसांद्रा में डिवाइन ओल्ड एज होम देखने पधारें।",
+                phoneLabel: "फ़ोन नंबर", whatsappBtn: "व्हाट्सएप / कॉल: 9035215236",
+                addrLabel: "पता", addrVal: "13वीं मेन, माइको लेआउट, होंगसांद्रा, बेंगलुरु - 560068", mapsBtn: "गूगल मैप्स में देखें",
+                hoursLabel: "मिलने का समय", hoursVal: "प्रतिदिन: सुबह 9:00 – शाम 6:30",
+                formTitle: "भेंट / पूछताछ बुक करें", formSub: "अपना विवरण भरें, हमारे समन्वयक शीघ्र ही आपको कॉल करेंगे।",
+                fName: "पूरा नाम", fNamePh: "अपना पूरा नाम लिखें", fPhone: "फ़ोन नंबर", fPhonePh: "अपना फ़ोन नंबर लिखें",
+                fMsg: "हम आपकी कैसे मदद कर सकते हैं?", fMsgPh: "अपनी पूछताछ या मिलने का समय लिखें...", fBtn: "संदेश भेजें",
+                fSuccess: "धन्यवाद! डिवाइन ओल्ड एज होम की टीम शीघ्र ही आपसे संपर्क करेगी।",
+                footerTrust: "डिवाइन ओल्ड एज होम - श्री बसवेश्वर ट्रस्ट द्वारा संचालित"
+            },
+            te: {
+                brandName: "డివైన్ ఓల్డ్ ఏజ్ హోమ్",
+                navHome: "హోమ్", navAbout: "మా గురించి", navServices: "సేవలు", navRoutine: "దినచర్య", navGallery: "గ్యాలరీ", navContact: "సంప్రదించండి", navCall: "కాల్ చేయండి",
+                heroBadge: "బెంగళూరులో ప్రశాంతమైన వృద్ధుల నివాసం",
+                heroTitle: "గౌరవం, కరుణ మరియు ఆప్యాయతతో కూడిన ప్రశాంత ఆశ్రయం",
+                heroSub: "డివైన్ ఓల్డ్ ఏజ్ హోమ్‌లో ప్రతి పెద్దవారిని కుటుంబ సభ్యుల్లా 24/7 సంరక్షణ, పోషకమైన శాకాహార భోజనం మరియు వైద్య మద్దతుతో చూసుకుంటాము.",
+                heroCta1: "సందర్శన బుక్ చేయండి", heroCta2: "కాల్ చేయండి",
+                heroCardTitle: "నమ్మకమైన వృద్ధుల సంరక్షణ కేంద్రం", heroCardSub: "13వ మెయిన్, మైకో లేఅవుట్, హొంగసంద్ర",
+                aboutLabel: "మా గురించి", aboutTitle: "పెద్దలను ప్రేమ, గౌరవం మరియు ఆప్యాయతతో ఆదరించే చోటు",
+                aboutP1: "డివైన్ ఓల్డ్ ఏజ్ హోమ్ సీనియర్ సిటిజన్ల శారీరక, మానసిక మరియు ఆధ్యాత్మిక శ్రేయస్సు కోసం ప్రశాంతమైన, సురక్షితమైన వాతావరణాన్ని అందిస్తుంది.",
+                aboutP2: "బెంగళూరులోని హొంగసంద్ర మైకో లేఅవుట్‌లో ఉన్న మా హోమ్ వృత్తిపరమైన సంరక్షణను భారతీయ కుటుంబ సంప్రదాయాలతో మిళితం చేస్తుంది.",
+                stat1Title: "24/7 శ్రద్ధగల సంరక్షణ", stat1Desc: "రోజంతా పర్యవేక్షణ మరియు ప్రేమపూర్వక సహాయం.",
+                stat2Title: "సాత్విక ఇంటి భోజనం", stat2Desc: "పెద్దల ఆరోగ్యానికి తగిన తాజా శాకాహార భోజనం.",
+                stat3Title: "అనుభవజ్ఞులైన సంరక్షకులు", stat3Desc: "ఓర్పు మరియు అంకితభావంతో సేవలందించే సిబ్బంది.",
+                servicesLabel: "మా సేవలు", servicesTitle: "సమగ్ర వృద్ధుల సంరక్షణ", servicesSub: "ఆరోగ్యం, ఆనందం మరియు గౌరవాన్ని కాపాడే సేవలు.",
+                svc1Title: "24/7 నర్సింగ్ & వ్యక్తిగత సంరక్షణ", svc1Desc: "రోజువారీ పనులు, పరిశుభ్రత, నడక మరియు సమయానికి మందుల సహాయం.",
+                svc2Title: "పోషకమైన ఇంటి భోజనం", svc2Desc: "ఇంటి శైలిలో తాజా అల్పాహారం, మధ్యాహ్న భోజనం, సాయంత్రం స్నాక్స్ మరియు రాత్రి భోజనం.",
+                svc3Title: "నియమిత వైద్య పరీక్షలు", svc3Desc: "వైద్యుల సందర్శనలు, బీపీ/షుగర్ పరీక్షలు మరియు అత్యవసర ఆసుపత్రి సహాయం.",
+                svc4Title: "యోగా & ఆధ్యాత్మికత", svc4Desc: "ఉదయం యోగా, ప్రాణాయామం, ప్రార్థనలు మరియు సాయంత్రం భజనలు.",
+                svc5Title: "సురక్షిత, శుభ్రమైన వసతి", svc5Desc: "గాలి వెలుతురు గదులు, హాయిగా ఉండే పడకలు మరియు బాత్రూమ్ సేఫ్టీ రెయిల్స్.",
+                svc6Title: "వినోద & సామాజిక కార్యక్రమాలు", svc6Desc: "ఇండోర్ గేమ్స్, పఠనం, సాయంత్రం నడక మరియు పండుగల వేడుకలు.",
+                routineLabel: "దినచర్య", routineTitle: "ప్రశాంతమైన రోజువారీ షెడ్యూల్", routineSub: "ఆరోగ్యం, విశ్రాంతి మరియు ఆనందం కోసం సమతుల్య దినచర్య.",
+                r1Title: "ఉదయం టీ & ప్రార్థన", r1Desc: "వేడి కాఫీ లేదా టీ తర్వాత ప్రశాంతమైన ప్రార్థన.",
+                r2Title: "యోగా & నడక", r2Desc: "సులభమైన వ్యాయామాలు మరియు ఉదయం నడక.",
+                r3Title: "తాజా అల్పాహారం", r3Desc: "తాజా, వేడి దక్షిణ భారత శాకాహార అల్పాహారం.",
+                r4Title: "మధ్యాహ్న భోజనం & విశ్రాంతి", r4Desc: "సాత్విక భోజనం తర్వాత ప్రశాంతమైన విశ్రాంతి.",
+                r5Title: "సాయంత్రం టీ & భజనలు", r5Desc: "టీ, స్నాక్స్, భజనలు మరియు ఆత్మీయ కబుర్లు.",
+                r6Title: "రాత్రి భోజనం & విశ్రాంతి", r6Desc: "తేలికపాటి రాత్రి భోజనం మరియు 24/7 సంరక్షణలో నిద్ర.",
+                galleryLabel: "ఫోటో గ్యాలరీ", galleryTitle: "సంతోషకరమైన భారతీయ పెద్దలు", gallerySub: "మా పెద్దల చిరునవ్వు మరియు ప్రశాంత జీవనాన్ని చూపే చిత్రాలు.",
+                g1Title: "నవ్వుతున్న పెద్దలు", g1Sub: "ప్రతిరోజూ సంతోషకరమైన తోడు",
+                g2Title: "యోగా & ధ్యానం", g2Sub: "శరీరం, మనస్సు మరియు ఆత్మకు శాంతి",
+                g3Title: "ప్రేమగల సిబ్బంది", g3Sub: "గౌరవప్రదమైన వ్యక్తిగత సహాయం",
+                g4Title: "ప్రశాంత నడక", g4Sub: "స్వచ్ఛమైన గాలి మరియు పచ్చదనం",
+                g5Title: "పఠనం & ఆలోచన", g5Sub: "నిశ్శబ్ద ఆలోచనకు ప్రశాంత ప్రదేశం",
+                g6Title: "కుటుంబ వాతావరణం", g6Sub: "ప్రేమ మరియు గౌరవంతో సంరక్షణ",
+                testiLabel: "అభిప్రాయాలు", testiTitle: "కుటుంబాల ప్రశంసలు",
+                t1Quote: "“మా నాన్నగారికి ఇక్కడ నిజమైన ఇంటిలా అనిపిస్తుంది. సాత్విక భోజనం మరియు సంరక్షణ మాకు ఎంతో ప్రశాంతతను ఇస్తున్నాయి.”",
+                t1Name: "— రమేష్ కులకర్ణి", t1Role: "బెంగళూరు",
+                t2Quote: "“శుభ్రమైన గదులు, వైద్యుల పరీక్షలు మరియు ఆప్యాయత డివైన్ ఓల్డ్ ఏజ్ హోమ్‌ను ప్రత్యేకంగా నిలబెట్టాయి.”",
+                t2Name: "— లక్ష్మి నారాయణన్", t2Role: "మైసూరు",
+                t3Quote: "“సిబ్బంది ప్రతి పెద్దవారిని ఎంతో ఓర్పు మరియు భక్తితో చూసుకుంటారు.”",
+                t3Name: "— సురేష్ రెడ్డి", t3Role: "బెంగళూరు",
+                contactLabel: "సంప్రదించండి & సందర్శించండి", contactTitle: "మిమ్మల్ని ఆహ్వానిస్తున్నాము", contactSub: "మమ్మల్ని నేరుగా సంప్రదించండి లేదా హొంగసంద్రలో మా హోమ్‌ను సందర్శించండి.",
+                phoneLabel: "ఫోన్ నంబర్లు", whatsappBtn: "వాట్సాప్ / కాల్: 9035215236",
+                addrLabel: "చిరునామా", addrVal: "13వ మెయిన్, మైకో లేఅవుట్, హొంగసంద్ర, బెంగళూరు - 560068", mapsBtn: "గూగుల్ మ్యాప్స్‌లో చూడండి",
+                hoursLabel: "సందర్శన వేళలు", hoursVal: "ప్రతిరోజూ: ఉదయం 9:00 – సాయంత్రం 6:30",
+                formTitle: "సందర్శన / విచారణ", formSub: "మీ వివరాలను నమోదు చేయండి, మా కోఆర్డినేటర్ త్వరలో కాల్ చేస్తారు.",
+                fName: "పూర్తి పేరు", fNamePh: "మీ పూర్తి పేరు", fPhone: "ఫోన్ నంబర్", fPhonePh: "మీ ఫోన్ నంబర్",
+                fMsg: "మేము మీకు ఎలా సహాయం చేయగలము?", fMsgPh: "మీ సందేశం లేదా సందర్శన సమయాన్ని రాయండి...", fBtn: "సందేశం పంపండి",
+                fSuccess: "ధన్యవాదాలు! డివైన్ ఓల్డ్ ఏజ్ హోమ్ బృందం త్వరలోనే మిమ్మల్ని సంప్రదిస్తుంది.",
+                footerTrust: "డివైన్ ఓల్డ్ ఏజ్ హోమ్ - శ్రీ బసవేశ్వర ట్రస్ట్ ద్వారా నిర్వహించబడుతోంది"
+            },
+            ta: {
+                brandName: "டிவைன் ஓல்ட் ஏஜ் ஹோம்",
+                navHome: "முகப்பு", navAbout: "எங்களைப் பற்றி", navServices: "சேவைகள்", navRoutine: "அன்றாட முறை", navGallery: "படங்கள்", navContact: "தொடர்பு கொள்ள", navCall: "அழைக்கவும்",
+                heroBadge: "பெங்களூருவில் அமைதியான முதியோர் இல்லம்",
+                heroTitle: "மரியாதை, கருணை மற்றும் அன்புடன் கூடிய அமைதியான இல்லம்",
+                heroSub: "டிவைன் ஓல்ட் ஏஜ் ஹோமில் ஒவ்வொரு பெரியவரும் குடும்பத்தைப் போல 24/7 பராமரிப்பு, சத்தான சைவ உணவு மற்றும் மருத்துவ ஆதரவுடன் போற்றப்படுகிறார்கள்.",
+                heroCta1: "பார்வையிட முன்பதிவு", heroCta2: "அழைக்கவும்",
+                heroCardTitle: "நம்பகமான முதியோர் பராமரிப்பு இல்லம்", heroCardSub: "13வது மெயின், மைகோ லேஅவுட், ஹொங்கசந்திரா",
+                aboutLabel: "எங்களைப் பற்றி", aboutTitle: "பெரியவர்கள் அன்பு, மரியாதை மற்றும் பாசத்துடன் போற்றப்படும் இடம்",
+                aboutP1: "டிவைன் ஓல்ட் ஏஜ் ஹோம் மூத்த குடிமக்களின் உடல், மனம் மற்றும் ஆன்மீக நலனுக்காக அமைதியான, பாதுகாப்பான மற்றும் மரியாதையான சூழலை வழங்குகிறது.",
+                aboutP2: "பெங்களூரு ஹொங்கசந்திரா மைகோ லேஅவுட்டில் அமைந்துள்ள எங்கள் இல்லம், சிறந்த பராமரிப்பை இந்தியக் குடும்பப் பாரம்பரியத்துடன் இணைக்கிறது.",
+                stat1Title: "24/7 அக்கறையான பராமரிப்பு", stat1Desc: "எந்நேரமும் கண்காணிப்பு மற்றும் அன்பான தினசரி உதவி.",
+                stat2Title: "சாத்வீக வீட்டுமுறை உணவு", stat2Desc: "முதியோர் ஆரோக்கியத்திற்கேற்ற புதிய சைவ உணவு.",
+                stat3Title: "அனுபவமிக்க பராமரிப்பாளர்கள்", stat3Desc: "பொறுமையும் அர்ப்பணிப்பும் கொண்ட பயிற்சி பெற்ற பணியாளர்கள்.",
+                servicesLabel: "எங்கள் சேவைகள்", servicesTitle: "முழுமையான முதியோர் பராமரிப்பு", servicesSub: "ஆரோக்கியம், மகிழ்ச்சி மற்றும் மரியாதையைப் பாதுகாக்கும் சேவைகள்.",
+                svc1Title: "24/7 செவிலியர் & தனிப்பட்ட பராமரிப்பு", svc1Desc: "தினசரி பணிகள், தூய்மை, நடைப்பயிற்சி மற்றும் நேரத்திற்கு மருந்து வழங்க உதவி.",
+                svc2Title: "சத்தான வீட்டுமுறை உணவு", svc2Desc: "வீட்டுமுறையில் புதிய காலை உணவு, மதிய உணவு, மாலை சிற்றுண்டி மற்றும் இரவு உணவு.",
+                svc3Title: "வழக்கமான மருத்துவ பரிசோதனைகள்", svc3Desc: "வழக்கமான மருத்துவர் வருகை, இரத்த அழுத்தம்/சர்க்கரை பரிசோதனை மற்றும் அவசர உதவி.",
+                svc4Title: "யோகா & ஆன்மீக நலன்", svc4Desc: "காலை யோகா, பிராணாயாமம், பிரார்த்தனை மற்றும் மாலை பஜனைகள்.",
+                svc5Title: "பாதுகாப்பான & தூய்மையான அறைகள்", svc5Desc: "காற்றோட்டமான அறைகள், வசதியான படுக்கைகள் மற்றும் பாதுகாப்புக் கைப்பிடிகள்.",
+                svc6Title: "பொழுதுபோக்கு & சமூக செயல்பாடுகள்", svc6Desc: "உள்ளரங்க விளையாட்டுகள், வாசிப்பு, மாலை நடை மற்றும் பண்டிகைக் கொண்டாட்டங்கள்.",
+                routineLabel: "தினசரி ஒழுங்கு", routineTitle: "அமைதியான அன்றாட அட்டவணை", routineSub: "ஆரோக்கியம், ஓய்வு மற்றும் மகிழ்ச்சியான வாழ்க்கைக்கான சமச்சீரான முறை.",
+                r1Title: "காலை தேநீர் & பிரார்த்தனை", r1Desc: "சூடான காபி அல்லது தேநீர் மற்றும் அமைதியான பிரார்த்தனை.",
+                r2Title: "யோகா & நடைப்பயிற்சி", r2Desc: "எளிய பயிற்சிகள் மற்றும் புத்துணர்ச்சியூட்டும் காலை நடை.",
+                r3Title: "புதிய காலை உணவு", r3Desc: "சூடான, புதிய தென்னிந்திய சைவ காலை உணவு.",
+                r4Title: "மதிய உணவு & ஓய்வு", r4Desc: "சாத்வீக மதிய உணவு மற்றும் அமைதியான ஓய்வு.",
+                r5Title: "மாலை தேநீர் & பஜனைகள்", r5Desc: "தேநீர், சிற்றுண்டி, பஜனை மற்றும் இனிமையான உரையாடல்.",
+                r6Title: "இரவு உணவு & ஓய்வு", r6Desc: "எளிய இரவு உணவு மற்றும் 24/7 பராமரிப்பில் நிம்மதியான உறக்கம்.",
+                galleryLabel: "படத் தொகுப்பு", galleryTitle: "மகிழ்ச்சியான இந்திய முதியோர்", gallerySub: "எங்கள் மூத்த குடிமக்களின் புன்னகையும் அமைதியான வாழ்வின் காட்சிகளும்.",
+                g1Title: "புன்னகைக்கும் முதியோர்", g1Sub: "தினமும் மகிழ்ச்சியான துணை",
+                g2Title: "யோகா & தியானம்", g2Sub: "உடல், மனம் மற்றும் ஆன்மாவிற்கு அமைதி",
+                g3Title: "அன்பான பணியாளர்கள்", g3Sub: "மரியாதையுடன் கூடிய தனிப்பட்ட உதவி",
+                g4Title: "அமைதியான நடை", g4Sub: "தூய காற்று மற்றும் பசுமை சூழல்",
+                g5Title: "வாசிப்பு & சிந்தனை", g5Sub: "சிந்தனைக்கான அமைதியான இடம்",
+                g6Title: "குடும்ப சூழல்", g6Sub: "அன்பும் மரியாதையும் நிறைந்த பராமரிப்பு",
+                testiLabel: "கருத்துகள்", testiTitle: "குடும்பங்களின் பாராட்டுகள்",
+                t1Quote: "“என் தந்தைக்கு இங்கே சொந்த வீடு போல் உள்ளது. சாத்வீக உணவும் பராமரிப்பும் எங்களுக்கு நிம்மதியைத் தருகின்றன.”",
+                t1Name: "— ரமேஷ் குல்கர்னி", t1Role: "பெங்களூரு",
+                t2Quote: "“தூய்மையான அறைகள், மருத்துவப் பரிசோதனைகள் மற்றும் அன்பு டிவைன் ஓல்ட் ஏஜ் ஹோமைச் சிறப்பாக்குகின்றன.”",
+                t2Name: "— லட்சுமி நாராயணன்", t2Role: "மைசூரு",
+                t3Quote: "“பணியாளர்கள் ஒவ்வொரு பெரியவரையும் மிகுந்த பொறுமையுடனும் அர்ப்பணிப்புடனும் கவனிக்கிறார்கள்.”",
+                t3Name: "— சுரேஷ் ரெட்டி", t3Role: "பெங்களூரு",
+                contactLabel: "தொடர்பு & வருகை", contactTitle: "உங்கள் வருகையை வரவேற்கிறோம்", contactSub: "எங்களை நேரடியாகத் தொடர்பு கொள்ளவும் அல்லது ஹொங்கசந்திராவில் உள்ள எங்கள் இல்லத்தைப் பார்வையிடவும்.",
+                phoneLabel: "தொலைபேசி எண்கள்", whatsappBtn: "வாட்ஸ்அப் / அழைப்பு: 9035215236",
+                addrLabel: "முகவரி", addrVal: "13வது மெயின், மைகோ லேஅவுட், ஹொங்கசந்திரா, பெங்களூரு - 560068", mapsBtn: "கூகுள் மேப்ஸில் காண்க",
+                hoursLabel: "பார்வை நேரம்", hoursVal: "தினமும்: காலை 9:00 – மாலை 6:30",
+                formTitle: "பார்வை / விசாரணை முன்பதிவு", formSub: "உங்கள் விவரங்களை உள்ளிடவும், எங்கள் ஒருங்கிணைப்பாளர் விரைவில் அழைப்பார்.",
+                fName: "முழுப் பெயர்", fNamePh: "உங்கள் முழுப் பெயர்", fPhone: "தொலைபேசி எண்", fPhonePh: "உங்கள் தொலைபேசி எண்",
+                fMsg: "நாங்கள் உங்களுக்கு எவ்வாறு உதவலாம்?", fMsgPh: "உங்கள் விசாரணை அல்லது வருகை நேரத்தை எழுதுங்கள்...", fBtn: "செய்தி அனுப்பவும்",
+                fSuccess: "நன்றி! டிவைன் ஓல்ட் ஏஜ் ஹோம் குழு விரைவில் உங்களைத் தொடர்பு கொள்ளும்.",
+                footerTrust: "டிவைன் ஓல்ட் ஏஜ் ஹோம் - ஸ்ரீ பசவேஸ்வரா அறக்கட்டளையால் நிர்வகிக்கப்படுகிறது"
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            const labels = {
+                en: "Select Language: English",
+                kn: "ಕನ್ನಡ",
+                hi: "हिन्दी",
+                te: "తెలుగు",
+                ta: "தமிழ்"
+            };
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+
+            const currentLabel = document.getElementById('lang-current-label');
+            if (currentLabel) currentLabel.textContent = labels[lang] || "Select Language";
+
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                const isActive = opt.getAttribute('data-lang') === lang;
+                opt.classList.toggle('active', isActive);
+                opt.setAttribute('aria-selected', String(isActive));
+            });
+        }
+
+        // Select Language Dropdown Toggle Logic
+        const langBtn = document.getElementById('lang-dropdown-btn');
+        const langMenu = document.getElementById('lang-dropdown-menu');
+        const langChevron = document.getElementById('lang-chevron');
+
+        function toggleLangDropdown(forceClose = false) {
+            const willOpen = forceClose ? false : langMenu.classList.contains('hidden');
+            langMenu.classList.toggle('hidden', !willOpen);
+            langBtn.setAttribute('aria-expanded', String(willOpen));
+            langChevron.classList.toggle('rotate-180', willOpen);
+        }
+
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleLangDropdown();
+        });
+
+        document.querySelectorAll('.lang-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                setLanguage(opt.getAttribute('data-lang'));
+                toggleLangDropdown(true);
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+                toggleLangDropdown(true);
+            }
+        });
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Gallery Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const cap = item.querySelector('figcaption p');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = cap ? cap.textContent : '';
+                lightbox.classList.remove('hidden');
+            });
+        });
+        lightboxClose.addEventListener('click', () => lightbox.classList.add('hidden'));
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.classList.add('hidden');
+        });
+
+        // Form Inline Confirmation
+        const visitForm = document.getElementById('visit-form');
+        const formSuccess = document.getElementById('form-success');
+        visitForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            visitForm.reset();
+        });
+    </script>
+
+    <!-- Mobile App Bottom Navigation -->
+    <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-[950] bg-white/95 backdrop-blur-md border-t border-softBorder flex justify-around py-2 shadow-lg">
+        <a href="#home" class="flex flex-col items-center text-[11px] font-semibold text-emeraldTeal"><span>🏠</span><span>Home</span></a>
+        <a href="#services" class="flex flex-col items-center text-[11px] font-semibold text-slateMuted"><span>🤲</span><span>Services</span></a>
+        <a href="tel:+919035215236" class="flex flex-col items-center text-[11px] font-semibold text-emeraldTeal"><span>📞</span><span>Call</span></a>
+        <a href="https://wa.me/919035215236" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center text-[11px] font-semibold text-emeraldTeal"><span>💬</span><span>WhatsApp</span></a>
+        <a href="#contact" class="flex flex-col items-center text-[11px] font-semibold text-slateMuted"><span>📍</span><span>Visit</span></a>
+    </nav>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+    </script>
+</body>
+</html>
